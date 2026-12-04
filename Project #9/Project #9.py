@@ -7,7 +7,8 @@
 # ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 #       Project Objectives
 # ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
-#
+# program that defines and uses a Smart Home Thermostat class to simulate
+# temperature control in a house using heating and cooling adjustments.
 #
 # 
 # ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
@@ -113,8 +114,8 @@ class Thermostat(object):
             self.currentTemp = 60
 
     # return string version of currentTemp
-    def __str__(self, currentTemp):
-        stringTemp = str(currentTemp) + "°F"
+    def __str__(self):
+        stringTemp = str(self.currentTemp) + "°F"
         return stringTemp
 
 
@@ -170,6 +171,25 @@ def qtyDecrease():
         else:
             print("\tERROR: Number of times cannot be negative.\n")
 
+#display results
+def displayResult(qtyUp, qtyDown, thermoKing):
+    
+    #display results of increase
+    for i in range(1, qtyUp + 1):
+        thermoKing.increaseTemp()
+        tempToPrint = thermoKing.getCurrentTemp()
+        print(f"Increase #{i}: +2°F\tCurrent Temp: {tempToPrint}°F")
+        
+    #display results of decrease
+    for i in range(1, qtyDown + 1):
+        thermoKing.decreaseTemp()
+        tempToPrint = thermoKing.getCurrentTemp()
+        print(f"Decrease #{i}: -2°F\tCurrent Temp: {tempToPrint}°F")
+
+    #Print final temperature
+    finalTemp = thermoKing.getCurrentTemp()
+    print(f"\nFinal Temperature: {finalTemp}°F")
+
 def main(): 
     # Calls function to display the start of project
     projectStart()
@@ -183,26 +203,15 @@ def main():
     #prompt for starting Temp
     temp = tempPrompt()
 
+    #create Thermostat object
     thermoKing = Thermostat(brand, year, temp)
-
     thermoKing.setTemperature(temp)
     
     qtyUp = qtyIncrease()
     qtyDown = qtyDecrease()
 
-    i = 1
-    while i <= qtyUp:
-        thermoKing.increaseTemp()
-        tempToPrint = thermoKing.getCurrentTemp()
-        print(f"Increase #{i}: +2°F\tCurrent Temp: {tempToPrint}°F")
-        i += 1
-
-    i = 1
-    while i <= qtyDown:
-        thermoKing.decreaseTemp()
-        tempToPrint = thermoKing.getCurrentTemp()
-        print(f"Decrease #{i}: -2°F\tCurrent Temp: {tempToPrint}°F")
-        i += 1
+    #display results
+    displayResult(qtyUp, qtyDown, thermoKing)
 
     # Calls function to display the end of project
     projectEnd()
