@@ -68,7 +68,7 @@ def getFloatData(prompt):
 
 # This function will return a string input from the user
 def getMenuSelection(menu):
-
+    
     #initialize empty list to hold the menu selection
     buttons = []
 
@@ -88,13 +88,20 @@ def getMenuSelection(menu):
     #display the exit option to the user
     print('\tX - Exit')
 
+    # Prompt User to select
     while (True):
         value = input('Please select from the above:')
         value = value.upper()
+
+        #return selected if valid
         if (value in buttons):
-            return buttons.index(value)
+            return menu.index(buttons[value])
+
+        #exit condition
         elif (value == 'X'):
-            return len(buttons)
+            return 'Exit' #len(buttons)
+
+        #if selection invalid, notify and loop again
         else:
             print('\tERROR:\tPlease Enter a valid selection: ' + ', '.join(buttons))
 
@@ -102,9 +109,9 @@ def getMenuSelection(menu):
 def displayResults(total):
     print(f'\nTotal Hospital Bill: ${total:.2f}')
 
-class PatientAccount:
-    def __init__(self, name, daysStayed, surgeriesPerformed, medicationsAdministered):
-        self.patientName = name
+class PatientAccount(object):
+    def __init__(self, daysStayed, surgeriesPerformed, medicationsAdministered):
+        #self.patientName = name
         self.daysStayed = 0
         self.totalCharges = 0
 
@@ -124,29 +131,67 @@ class PatientAccount:
     def getTotalCharges(self):
         return self.totalCharges
 
-    def surgery(self):
+    def treatment(self, fileName):
+
         # Reads from a file (surgery.txt) containing surgery types and costs (comma-separated).
-        file = open("surgery.txt", "r")
+        file = open(fileName, "r")
         surgeryData = file.read()
         file.close()
 
-        # Allows the user to select a surgery type.
-        selection = getSurgeryMenu(squigglyWrap('Please select a surgery type:\n\tT - Thyroidectomy\n\tM - Mastectomy\n\tB - Biopsy\n\tH - Heart Bypass\n\tE - Endoscopy\n\tX - Exit\nSelection:\t'))
-        
-        # Retrieves the associated cost and adds it to the patient’s account.
-        
+        #split data by line and assign to list variable
+        surgeryList = surgeryData.split('\n')
 
-        pass
+        #loop til exit
+        while(True):
+
+            # Allows the user to select a surgery type.
+            selection = getMenuSelection(surgeryList)
+            
+            #exit condition
+            if selection == "Exit":
+                pass
+
+            else:
+            # Retrieves the associated cost and adds it to the patient’s account.
+            print(f'Adding {selection} to Total Charges for {self.patientName}')
+            self.addSurgeryCharge(surgeryList[selection])
+
+    def getDaysStayed
 
 def main(): 
     # Calls function to display the start of project
     projectStart()
 
+    #get patient name from user
+    patientName = getStringData('Welcome to Ally Baba Hospital Billing Program\n\n\tPlease enter name of patient:\t')
+
+    #instantiate patient object and set name from above
+    PatientAccount.setName(patientName)
+    
+    print(squigglyWrap('\tMain Menu'))
+    mainMenu = ['Surgery type', 'Medication type', 'Number of hospital days']
+
     #loop
     while True:
         # Menu for user to select from
-        selection = getMainMenu(squigglyWrap('Select an option:\n\tS - Surgery\n\tM - Medication\n\tD - Days Stayed\n\tX - Exit\n\tSelection:\t'))
-        
+        selection = getMenuSelection(mainMenu)
+
+
+        # Call function corresponding to user selection
+        if selection == 'Surgery type':
+            PatientAccount.treatment("surgery.txt")
+
+        # Call function for        
+        elif selection == 'Medication type':
+            PatientAccount.treatment("pharmacy.txt")
+
+        # Call function for        
+        elif selection == 'Number of hospital days':
+
+        # Call function for        
+        #elif selection == 3:
+
+                 
         # Exit the program if user selects X
         if selection == 'X':
             break
@@ -162,7 +207,7 @@ def main():
         # Display the results
         displayResults(total)
     # Menu for user to select from
-    selection = getCharData(squigglyWrap('Select an option:\n\tS - Surgery\n\tM - Medication\n\tD - Days Stayed\n\tX - Exit\n\tSelection:\t'))
+    selection = getMenuSelection(squigglyWrap('Select an option:\n\tS - Surgery\n\tM - Medication\n\tD - Days Stayed\n\tX - Exit\n\tSelection:\t'))
  
 
     

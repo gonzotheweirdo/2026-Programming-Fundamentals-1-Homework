@@ -1,4 +1,4 @@
-# ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+ # ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 # Name: Thomas Butler
 # Date: 04-12-2026
 # Project: Exam 3
@@ -8,14 +8,15 @@
 #       Project Objectives
 # ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 # Project Objectives
-#   Here you write the project desctiptiopn
+#   a program that collects, processes, and displays student grades in a
+#   clean and organized format using classes and a list of student objects.
 # ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
 
 # This function will display the project header
 def projectStart():
     print('\nStart of Exam 3 Project')
     print('Written by: Thomas Butler')
-    print('Date: 04-12-2026')
+    print('Date: 06-12-2026')
     print(squigglyWrap('Ally Baba Grading Program'))
 
 # This function will display the project footer
@@ -50,40 +51,88 @@ def getIntegerData(prompt):
             print('\tERROR:\tPlease enter numbers ONLY!')
 
 # This function will return a float input from the user
-def getFloatData(prompt):
-    while (True):
+def getScores():
+    scores = []
+    while (len(scores) <= 3):
         try:
-            value = float(input(prompt))
-            return value
+            value = float(input(f'Please enter Exam #{len(scores) + 1} Score:\t'))
+            
+            #if valid, append to scores list
+            if value >= 0:
+                scores.append(value)
+
+            else:
+                print('\tERROR:\tPlease enter positive numbers ONLY')
         except ValueError:
-            print('\tERROR:\tPlease enter numbers ONLY!')
+            print('\tERROR:\tPlease enter positive numbers ONLY')
+
+    #return list of exam scores
+    return scores
 
 # This function will return a string input from the user
 def getStringData(prompt):
     value = input(prompt)
     return value
 
-# This function will return a string input from the user
-def getCharData(prompt):
+class Student(object):
+    def __init__(self, name):
+        self.studentName = name
+        self.examOne = 0
+        self.examTwo = 0
+        self.examThree = 0
+        self.avgScore = 0
 
-    while (True):
-        value = input(prompt)
+    def average(self):
+        avgScore = sum(self.examOne, self.examTwo, self.examThree) / 3
+        return avgScore
 
-        value = value.upper()
-        if (value in ['W', 'D', 'E']):
-            return value
+    def getletterScore(self):
+        if self.avgScore >= 90:
+            letter = 'A'
+        elif self.avgScore >= 80:
+            letter = 'B'
+        elif self.avgScore >= 70:
+            letter = 'C'
+        elif self.avgScore >= 60:
+            letter = 'D'
+        elif self.avgScore < 60:
+            letter = 'F'
+        return letter
 
-        print('\tERROR:\tWrong selection')
+    def getName(self):
+        return self.studentName
+
+    def getAvgScore(self):
+        return self.avgScore
+
+        
 
 def main(): 
     # Calls function to display the start of project
     projectStart()
 
-    # Below we start coding
+    studentList = []
+
+    classSize = getIntegerData('\tPlease enter the number of students in the class:\t')
+    
+    for each in range (0, classSize):
+    
+        # Prompt User for Student's Name
+        name = getStringData('\tPlease enter student\'s name"\t')
+        
+        # instantiate this Student
+        thisStudent = Student(name)
+        
+        # append this Student to list of students
+        studentList.append(Student())
+
+    studentList.sort(Student.average())
+
 
     # Calls function to display the start of project
     projectEnd()
       
 main() # calling the function main()
+
 
 
