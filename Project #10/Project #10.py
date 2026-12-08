@@ -71,16 +71,17 @@ def getMenuSelection(menu):
     
     #initialize empty list to hold the menu selection
     buttons = []
-
+    print('\n')
     #iterate through the menu and display the options to the user
     for each in menu:
 
         #get the first letter of each option and add it to the buttons list
-        initial = each.split().pop()
+        initial = each[0].upper()
+
         if initial not in buttons:
             buttons.append(initial)
         else:
-            buttons.append(initial.pop())
+            buttons.append(initial)
 
         #display the button and its description to the user
         print('\t' + initial + ' - ' + each)
@@ -90,28 +91,29 @@ def getMenuSelection(menu):
 
     # Prompt User to select
     while (True):
-        value = input('Please select from the above:')
+        value = input('\nPlease select from the above:\t')
         value = value.upper()
 
         #return selected if valid
         if (value in buttons):
-            return menu.index(buttons[value])
+            print(menu[buttons.index(value)])
+            return menu[buttons.index(value)]
 
         #exit condition
         elif (value == 'X'):
-            return 'Exit' #len(buttons)
+            return 'Exit' 
 
         #if selection invalid, notify and loop again
         else:
             print('\tERROR:\tPlease Enter a valid selection: ' + ', '.join(buttons))
 
 # This function will display the reults
-def displayResults(total):
-    print(f'\nTotal Hospital Bill: ${total:.2f}')
+def displayResults():
+    print(f'\nTotal Hospital Bill: ${self.totalCharges:.2f}')
 
 class PatientAccount(object):
-    def __init__(self, daysStayed, surgeriesPerformed, medicationsAdministered):
-        #self.patientName = name
+    def __init__(self, daysStayed=0, totalCharges=0):
+        self.patientName = ''
         self.daysStayed = 0
         self.totalCharges = 0
 
@@ -122,10 +124,7 @@ class PatientAccount(object):
         self.daysStayed += days
         self.totalCharges += days * 1000
 
-    def addSurgeryCharge(self, cost):
-        self.totalCharges += cost
-
-    def addMedicationCharge(self, cost):
+    def addCharge(self, cost):
         self.totalCharges += cost
 
     def getTotalCharges(self):
@@ -133,40 +132,42 @@ class PatientAccount(object):
 
     def treatment(self, fileName):
 
-        # Reads from a file (surgery.txt) containing surgery types and costs (comma-separated).
+        # Reads from a file containing treatment types and costs (comma-separated).
         file = open(fileName, "r")
-        surgeryData = file.read()
+        fileData = file.read()
         file.close()
 
         #split data by line and assign to list variable
-        surgeryList = surgeryData.split('\n')
+        treatmentList = fileData.split('\n')
 
         #loop til exit
         while(True):
 
-            # Allows the user to select a surgery type.
-            selection = getMenuSelection(surgeryList)
+            # Allows the user to select a treatment type.
+            selection = getMenuSelection(treatmentList)
             
             #exit condition
             if selection == "Exit":
                 pass
 
             else:
-            # Retrieves the associated cost and adds it to the patient’s account.
-            print(f'Adding {selection} to Total Charges for {self.patientName}')
-            self.addSurgeryCharge(surgeryList[selection])
+                # Retrieves the associated cost and adds it to the patient’s account.
+                print(f'Adding {selection} to Total Charges for {self.patientName}')
+                self.addCharge(treatmentList[selection])
 
-    def getDaysStayed
+    def getDaysStayed(self):
+        return self.daysStayed
 
 def main(): 
     # Calls function to display the start of project
     projectStart()
 
     #get patient name from user
-    patientName = getStringData('Welcome to Ally Baba Hospital Billing Program\n\n\tPlease enter name of patient:\t')
+    patient = getStringData('Welcome to Ally Baba Hospital Billing Program\n\n\tPlease enter name of patient:\t')
 
     #instantiate patient object and set name from above
-    PatientAccount.setName(patientName)
+    patientAccount = PatientAccount()
+    patientAccount.setName(patient)
     
     print(squigglyWrap('\tMain Menu'))
     mainMenu = ['Surgery type', 'Medication type', 'Number of hospital days']
@@ -179,39 +180,35 @@ def main():
 
         # Call function corresponding to user selection
         if selection == 'Surgery type':
-            PatientAccount.treatment("surgery.txt")
+            patientAccount.treatment("surgery.txt")
 
         # Call function for        
         elif selection == 'Medication type':
-            PatientAccount.treatment("pharmacy.txt")
+            patientAccount.treatment("pharmacy.txt")
 
         # Call function for        
         elif selection == 'Number of hospital days':
+            # Get the number of days stayed
+            daysStayed = getIntegerData('Please enter the number of days stayed:\t')
+            patientAccount.dayCharge(daysStayed)
 
         # Call function for        
         #elif selection == 3:
-
                  
         # Exit the program if user selects X
-        if selection == 'X':
+        if selection == 'Exit':
             break
 
-        # Get the number of days stayed, surgeries performed, and medications administered
-        daysStayed = getIntegerData('Please enter the number of days stayed:\t')
-        surgeriesPerformed = getIntegerData('Please enter the number of surgeries performed:\t')
-        medicationsAdministered = getIntegerData('Please enter the number of medications administered:\t')
-
-        # Calculate the total hospital bill
-        total = (daysStayed * 1000) + (surgeriesPerformed * 5000) + (medicationsAdministered * 200)
-
-        # Display the results
-        displayResults(total)
-    # Menu for user to select from
-    selection = getMenuSelection(squigglyWrap('Select an option:\n\tS - Surgery\n\tM - Medication\n\tD - Days Stayed\n\tX - Exit\n\tSelection:\t'))
+    # Get the number of days stayed, surgeries performed, and medications administered
+    #daysStayed = getIntegerData('Please enter the number of days stayed:\t')
+    #surgeriesPerformed = getIntegerData('Please enter the number of surgeries performed:\t')
+    #medicationsAdministered = getIntegerData('Please enter the number of medications administered:\t')
  
+    total = patientAccount.getTotalCharges()
 
-    
-
+    # Display the results
+    print('Total Charges: ${:.2f}'.format(total))
+          
     # Calls function to display the start of project
     projectEnd()
       
