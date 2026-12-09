@@ -12,7 +12,7 @@ class Rectangle(object):
 
 #main function creating object
 def main()
-    myRectangle(object) = Rectangle(10, 20)
+    myRectangle = Rectangle(10, 20)
     print(myRectangle.getPerimeter)
 
 #call main
