@@ -1,0 +1,27 @@
+Question 6
+4
+ Points
+You are given the following dictionary:
+
+fruitsDict = { 
+
+  'Apple': 100,
+
+  'Orange': 200,
+
+  'Banana': 400,
+
+  'Pomegranate': 600
+
+}
+
+ 
+In this dictionary:
+
+The key represents the name of the fruit.
+The value represents the number of pounds sold.
+
+
+Write a function named getResult() that takes the dictionary fruitsDict as a parameter.
+
+ The function should calculate and return the total pounds sold.
